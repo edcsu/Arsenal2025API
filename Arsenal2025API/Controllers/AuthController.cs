@@ -42,6 +42,7 @@ public class AuthController : ControllerBase
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     [EndpointSummary("Generates an access token")]
     [EndpointDescription("Get an access token to use the API")]
+    [AllowAnonymous]
     public async Task<ActionResult<LoginResponse>> Login([FromBody]LoginRequest request, 
         CancellationToken cancellationToken = default)
     {
