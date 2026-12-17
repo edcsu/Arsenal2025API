@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.OpenApi;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 
 namespace Arsenal2025API.Helpers;
 
@@ -9,7 +9,7 @@ public sealed class AuthSecuritySchemeTransformer(IAuthenticationSchemeProvider 
     public async Task TransformAsync(OpenApiDocument document, OpenApiDocumentTransformerContext context, CancellationToken cancellationToken)
     {
         var authenticationSchemes = await authenticationSchemeProvider.GetAllSchemesAsync();
-        var requirements = new Dictionary<string, OpenApiSecurityScheme>();
+        var requirements = new Dictionary<string, IOpenApiSecurityScheme>();
 
         if (authenticationSchemes.Any(authScheme => authScheme.Name == "Bearer"))
         {
